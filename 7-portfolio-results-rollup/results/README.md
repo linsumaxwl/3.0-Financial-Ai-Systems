@@ -174,37 +174,37 @@ there is no public series of per-unit hospital staffing demand to download; a pr
 **`3-quant-productivity-toolkit` — survivorship**  
 a survivorship audit needs the returns of the names that died, and no free source publishes point-in-time index membership with delisted constituents. A ticker that returns no data has not necessarily been delisted, so treating a fetch failure as a delisting would manufacture the very bias the check measures.
 
-## Stated claims vs. what this portfolio can show
+## Selected results and their limits
 
-The point of this table is the gap. A claim listed as *partially
-addressed* or *not evidenced* must not be cited to this repository.
+Each line is what a recorded run shows. The note under the table says
+what that run does not establish.
 
-| Claim | Project | Status |
+| Result | Project | Status |
 |---|---|---|
-| 600+ filings analysed; ~70% cut in processing time | `filing-intelligence` | **partially addressed** |
-| 7,500+ crypto and 6,000+ equities | `contagion-observatory` | **not evidenced in this repo** |
-| 1.2M on-chain transactions; ChainTrust-Bench adopted by two fintech startups | `chaintrust-bench` | **partially addressed** |
-| LLM audit agents cut manual audit workload 65% | `llm-audit-agent` | **partially addressed** |
-| 12,000 ICU patients, 58,000 waveform-hours, 22% false-alert cut | `icu-early-warning` | **partially addressed** |
-| PyHealth / RHealth extensions used by external research groups | `pyhealth-rhealth-extension` | **partially addressed** |
+| Ten real 10-K filings from five companies compared, two consecutive years each | `filing-intelligence` | **measured** |
+| Ten industry portfolios over 756 trading days, 90 candidate pairs | `contagion-observatory` | **measured** |
+| 121 real contracts with labelled vulnerabilities | `chaintrust-bench` | **measured** |
+| Items to review fell from 105 to 59, but missed findings rose from 84 to 90 | `llm-audit-agent` | **measured** |
+| 19.36% fewer false hypotension alerts at matched 80% sensitivity, on 134 ICU stays | `icu-early-warning` | **measured** |
+| icuflow 0.1.0 is published on PyPI | `pyhealth-rhealth-extension` | **published** |
 
-**600+ filings analysed; ~70% cut in processing time** — `filing-intelligence`  
-Real 10-K filings are now retrieved from SEC EDGAR with a data manifest (URLs, sha256, retrieval times) and Item 1A is extracted per filing. No processing-time reduction is claimed here: real filing pairs carry no human-annotated change list, so no baseline or percentage is computed.
+**Ten real 10-K filings from five companies compared, two consecutive years each** — `filing-intelligence`  
+Filings come from SEC EDGAR with a manifest (URLs, sha256, retrieval times). Accuracy and time saved are not measured: real filing pairs carry no human-annotated change list.
 
-**7,500+ crypto and 6,000+ equities** — `contagion-observatory`  
-This repo now runs on real Fama-French 10-industry daily returns (756 trading days, 90 candidate pairs) from the Kenneth R. French Data Library, with a manifest. The 7,500-crypto / 6,000-equity scale is from other work and is not reproduced here.
+**Ten industry portfolios over 756 trading days, 90 candidate pairs** — `contagion-observatory`  
+Daily returns from the Kenneth R. French Data Library, with a manifest. This run contains no crypto-asset data.
 
-**1.2M on-chain transactions; ChainTrust-Bench adopted by two fintech startups** — `chaintrust-bench`  
-The benchmark now runs on 121 real SmartBugs-curated contracts across seven vulnerability classes, not authored cases. The repository is released (v1.0.0 to v1.1.1) and archived on Zenodo (10.5281/zenodo.24094759). There is still no 1.2M-transaction corpus and no adopters.
+**121 real contracts with labelled vulnerabilities** — `chaintrust-bench`  
+SmartBugs-curated contracts, scored per vulnerability class, with 20 audited OpenZeppelin files as negative controls. No adopters are claimed.
 
-**LLM audit agents cut manual audit workload 65%** — `llm-audit-agent`  
-A real open language model (qwen2.5-coder:7b via Ollama) has now been run: the agent re-checks each finding and drops the ones it cannot verify (2 confirmed, 2 dropped on the worked example). No 65% workload reduction is measured, and on the 121-case SmartBugs corpus the agent does not beat the rule-based baseline on macro-F1.
+**Items to review fell from 105 to 59, but missed findings rose from 84 to 90** — `llm-audit-agent`  
+On the 121 contracts, with a rule-based stub in place of a language model, macro-F1 was 0.256 against 0.281 for the baseline, so the agent did not beat it overall. No reduction in human workload is measured.
 
-**12,000 ICU patients, 58,000 waveform-hours, 22% false-alert cut** — `icu-early-warning`  
-Runs on the real PhysioNet MIMIC-IV demo (~100 ICU stays -- a demonstration, not a study). At matched sensitivity, calibrated logistic risk cuts false alerts 19.4% for hypotension (6.5% for hypoxemia) and improves calibration (ECE 0.42 -> 0.045). The 12,000-patient / 58,000-hour scale is from other work, not this demo.
+**19.36% fewer false hypotension alerts at matched 80% sensitivity, on 134 ICU stays** — `icu-early-warning`  
+PhysioNet MIMIC-IV demo: 24,304 observations, 12,152 patient-hours, false alerts 1,684 to 1,358, AUROC 0.783. A small demonstration cohort, not a clinical study.
 
-**PyHealth / RHealth extensions used by external research groups** — `pyhealth-rhealth-extension`  
-The package is published on PyPI as icuflow 0.1.0 (18 Nov 2026). No download count or external user is claimed.
+**icuflow 0.1.0 is published on PyPI** — `pyhealth-rhealth-extension`  
+Released 18 Nov 2026. No download count or external user is claimed.
 
 ## What this roll-up does *not* establish
 
