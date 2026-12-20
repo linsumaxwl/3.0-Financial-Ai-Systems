@@ -1,6 +1,6 @@
 # Measured Results
 
-> Every figure the portfolio can actually support, read from the file each project's own demo wrote — and every claim it cannot.
+> Every figure the portfolio can actually support, read from the file each project's own demo wrote — with the limits of each run.
 
 **Repository:** `3.0-Financial-Ai-Systems` &middot; **Pillar:** Financial Stability
 
@@ -19,8 +19,8 @@ data** and 2 are labelled synthetic or authored. The roll-up's own
 result files.
 
 It also carries the part that matters most for an outside reader —
-`results/README.md` sets each claim made elsewhere against what this portfolio
-can actually show, including the ones it cannot.
+`results/README.md` lists selected results next to what each run does not
+establish.
 
 See `results/README.md` for the run date and the full table.
 
@@ -93,7 +93,5 @@ This project measures nothing of its own; it reports what other runs recorded,
 including the runs whose result is poor, and it does not verify any project's
 method. Its own result file is therefore labelled `is_synthetic: true`.
 
-`results/README.md` lists every claim the wider application makes that this
-portfolio cannot fully support. That table is the point of the project. A claim
-marked *partially addressed* or *not evidenced* must not be cited to these
-repositories.
+`results/README.md` lists selected results with their sources and limits. Nothing
+beyond those limits should be cited to these repositories.

@@ -635,40 +635,40 @@
   ],
   "claims_status": [
     {
-      "claim": "600+ filings analysed; ~70% cut in processing time",
+      "claim": "Ten real 10-K filings from five companies compared, two consecutive years each",
       "project": "filing-intelligence",
-      "status": "partially addressed",
-      "detail": "Real 10-K filings are now retrieved from SEC EDGAR with a data manifest (URLs, sha256, retrieval times) and Item 1A is extracted per filing. No processing-time reduction is claimed here: real filing pairs carry no human-annotated change list, so no baseline or percentage is computed."
+      "status": "measured",
+      "detail": "Filings come from SEC EDGAR with a manifest (URLs, sha256, retrieval times). Accuracy and time saved are not measured: real filing pairs carry no human-annotated change list."
     },
     {
-      "claim": "7,500+ crypto and 6,000+ equities",
+      "claim": "Ten industry portfolios over 756 trading days, 90 candidate pairs",
       "project": "contagion-observatory",
-      "status": "not evidenced in this repo",
-      "detail": "This repo now runs on real Fama-French 10-industry daily returns (756 trading days, 90 candidate pairs) from the Kenneth R. French Data Library, with a manifest. The 7,500-crypto / 6,000-equity scale is from other work and is not reproduced here."
+      "status": "measured",
+      "detail": "Daily returns from the Kenneth R. French Data Library, with a manifest. This run contains no crypto-asset data."
     },
     {
-      "claim": "1.2M on-chain transactions; ChainTrust-Bench adopted by two fintech startups",
+      "claim": "121 real contracts with labelled vulnerabilities",
       "project": "chaintrust-bench",
-      "status": "partially addressed",
-      "detail": "The benchmark now runs on 121 real SmartBugs-curated contracts across seven vulnerability classes, not authored cases. The repository is released (v1.0.0 to v1.1.1) and archived on Zenodo (10.5281/zenodo.24094759). There is still no 1.2M-transaction corpus and no adopters."
+      "status": "measured",
+      "detail": "SmartBugs-curated contracts, scored per vulnerability class, with 20 audited OpenZeppelin files as negative controls. No adopters are claimed."
     },
     {
-      "claim": "LLM audit agents cut manual audit workload 65%",
+      "claim": "Items to review fell from 105 to 59, but missed findings rose from 84 to 90",
       "project": "llm-audit-agent",
-      "status": "partially addressed",
-      "detail": "A real open language model (qwen2.5-coder:7b via Ollama) has now been run: the agent re-checks each finding and drops the ones it cannot verify (2 confirmed, 2 dropped on the worked example). No 65% workload reduction is measured, and on the 121-case SmartBugs corpus the agent does not beat the rule-based baseline on macro-F1."
+      "status": "measured",
+      "detail": "On the 121 contracts, with a rule-based stub in place of a language model, macro-F1 was 0.256 against 0.281 for the baseline, so the agent did not beat it overall. No reduction in human workload is measured."
     },
     {
-      "claim": "12,000 ICU patients, 58,000 waveform-hours, 22% false-alert cut",
+      "claim": "19.36% fewer false hypotension alerts at matched 80% sensitivity, on 134 ICU stays",
       "project": "icu-early-warning",
-      "status": "partially addressed",
-      "detail": "Runs on the real PhysioNet MIMIC-IV demo (~100 ICU stays -- a demonstration, not a study). At matched sensitivity, calibrated logistic risk cuts false alerts 19.4% for hypotension (6.5% for hypoxemia) and improves calibration (ECE 0.42 -> 0.045). The 12,000-patient / 58,000-hour scale is from other work, not this demo."
+      "status": "measured",
+      "detail": "PhysioNet MIMIC-IV demo: 24,304 observations, 12,152 patient-hours, false alerts 1,684 to 1,358, AUROC 0.783. A small demonstration cohort, not a clinical study."
     },
     {
-      "claim": "PyHealth / RHealth extensions used by external research groups",
+      "claim": "icuflow 0.1.0 is published on PyPI",
       "project": "pyhealth-rhealth-extension",
-      "status": "partially addressed",
-      "detail": "The package is published on PyPI as icuflow 0.1.0 (18 Nov 2026). No download count or external user is claimed."
+      "status": "published",
+      "detail": "Released 18 Nov 2026. No download count or external user is claimed."
     }
   ]
 }

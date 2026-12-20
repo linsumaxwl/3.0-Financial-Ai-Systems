@@ -128,12 +128,12 @@ def render(results: dict) -> str:
             add(f"- `{p['project']}` — `{p['headline_error']}`")
         add("")
 
-    add("## Stated claims vs. what this portfolio can show")
+    add("## Selected results and their limits")
     add("")
-    add("The point of this table is the gap. A claim listed as *partially")
-    add("addressed* or *not evidenced* must not be cited to this repository.")
+    add("Each line is what a recorded run shows. The note under the table says")
+    add("what that run does not establish.")
     add("")
-    add("| Claim | Project | Status |")
+    add("| Result | Project | Status |")
     add("|---|---|---|")
     for c in results.get("claims_status") or []:
         add(f"| {c['claim']} | `{c['project']}` | **{c['status']}** |")

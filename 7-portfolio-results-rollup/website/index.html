@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Measured Results</title>
-<meta name="description" content="Every figure the portfolio can actually support, read from the file each project&#x27;s own demo wrote — and every claim it cannot.">
+<meta name="description" content="Every figure the portfolio can actually support, read from the file each project&#x27;s own demo wrote — with the limits of each run.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -115,8 +115,8 @@ svg.chart{display:block;width:100%;height:auto}
 <header class="mast">
   <div class="eyebrow">3.0-Financial-Ai-Systems &middot; Financial Stability</div>
   <h1>Measured Results</h1>
-  <p class="lede">Every figure the portfolio can actually support, read from the file each project&#x27;s own demo wrote — and every claim it cannot.</p>
-  <div class="tags"><span class="tag ">reads 21 projects</span><span class="tag ">no hand-entered numbers</span><span class="tag warn">claims audit</span></div>
+  <p class="lede">Every figure the portfolio can actually support, read from the file each project&#x27;s own demo wrote — with the limits of each run.</p>
+  <div class="tags"><span class="tag ">reads 21 projects</span><span class="tag ">no hand-entered numbers</span><span class="tag ">limits stated</span></div>
 </header>
 <div class="banner">
   <span class="bi">Data</span>
@@ -149,19 +149,13 @@ svg.chart{display:block;width:100%;height:auto}
 </section>
 
 <section>
-  <h2>Stated claims against what the code shows</h2>
+  <h2>Selected results and their limits</h2>
   <div class="stack-lg">
-    <div class="tw"><table><thead><tr><th>Claim</th><th>Project that would evidence it</th><th>Status</th><th>What the run shows</th></tr></thead><tbody><tr><td>600+ filings analysed; ~70% cut in processing time</td><td>filing-intelligence</td><td>partially addressed</td><td>Real 10-K filings are now retrieved from SEC EDGAR with a data manifest (URLs, sha256, retrieval times) and Item 1A is extracted per filing. No processing-time reduction is claimed here: real filing pairs carry no human-annotated change list, so no baseline or percentage is computed.</td></tr><tr><td>7,500+ crypto and 6,000+ equities</td><td>contagion-observatory</td><td>not evidenced in this repo</td><td>This repo now runs on real Fama-French 10-industry daily returns (756 trading days, 90 candidate pairs) from the Kenneth R. French Data Library, with a manifest. The 7,500-crypto / 6,000-equity scale is from other work and is not reproduced here.</td></tr><tr><td>1.2M on-chain transactions; ChainTrust-Bench adopted by two fintech startups</td><td>chaintrust-bench</td><td>partially addressed</td><td>The benchmark now runs on 121 real SmartBugs-curated contracts across seven vulnerability classes, not authored cases. The repository is released (v1.0.0 to v1.1.1) and archived on Zenodo (10.5281/zenodo.24094759). There is still no 1.2M-transaction corpus and no adopters.</td></tr><tr><td>LLM audit agents cut manual audit workload 65%</td><td>llm-audit-agent</td><td>partially addressed</td><td>A real open language model (qwen2.5-coder:7b via Ollama) has now been run: the agent re-checks each finding and drops the ones it cannot verify (2 confirmed, 2 dropped on the worked example). No 65% workload reduction is measured, and on the 121-case SmartBugs corpus the agent does not beat the rule-based baseline on macro-F1.</td></tr><tr><td>12,000 ICU patients, 58,000 waveform-hours, 22% false-alert cut</td><td>icu-early-warning</td><td>partially addressed</td><td>Runs on the real PhysioNet MIMIC-IV demo (~100 ICU stays -- a demonstration, not a study). At matched sensitivity, calibrated logistic risk cuts false alerts 19.4% for hypotension (6.5% for hypoxemia) and improves calibration (ECE 0.42 -&gt; 0.045). The 12,000-patient / 58,000-hour scale is from other work, not this demo.</td></tr><tr><td>PyHealth / RHealth extensions used by external research groups</td><td>pyhealth-rhealth-extension</td><td>partially addressed</td><td>The package is published on PyPI as icuflow 0.1.0 (18 Nov 2026). No download count or external user is claimed.</td></tr></tbody></table></div>
-    <div class="note warn" style="background:var(--warn-bg);border-color:transparent">
-      <h3>Read the status column literally</h3>
-      <p>"Not evidenced" means the repository cannot support the claim today — not that
-      the claim is false. Several are supported by work recorded elsewhere in the
-      résumé. What this table establishes is narrower and more useful: which claims a
-      reader following the code would be unable to verify.</p>
-      <p>One row says <em>contradicted by the run</em>. The audit agent's measured
-      review-load change is 0.0% and it currently loses to the rule-based baseline. That
-      is on the page because a roll-up that only reported the flattering projects would
-      defeat its own purpose.</p>
+    <div class="tw"><table><thead><tr><th>Result</th><th>Project</th><th>Status</th><th>Source and limits</th></tr></thead><tbody><tr><td>Ten real 10-K filings from five companies compared, two consecutive years each</td><td>filing-intelligence</td><td>measured</td><td>Filings come from SEC EDGAR with a manifest (URLs, sha256, retrieval times). Accuracy and time saved are not measured: real filing pairs carry no human-annotated change list.</td></tr><tr><td>Ten industry portfolios over 756 trading days, 90 candidate pairs</td><td>contagion-observatory</td><td>measured</td><td>Daily returns from the Kenneth R. French Data Library, with a manifest. This run contains no crypto-asset data.</td></tr><tr><td>121 real contracts with labelled vulnerabilities</td><td>chaintrust-bench</td><td>measured</td><td>SmartBugs-curated contracts, scored per vulnerability class, with 20 audited OpenZeppelin files as negative controls. No adopters are claimed.</td></tr><tr><td>Items to review fell from 105 to 59, but missed findings rose from 84 to 90</td><td>llm-audit-agent</td><td>measured</td><td>On the 121 contracts, with a rule-based stub in place of a language model, macro-F1 was 0.256 against 0.281 for the baseline, so the agent did not beat it overall. No reduction in human workload is measured.</td></tr><tr><td>19.36% fewer false hypotension alerts at matched 80% sensitivity, on 134 ICU stays</td><td>icu-early-warning</td><td>measured</td><td>PhysioNet MIMIC-IV demo: 24,304 observations, 12,152 patient-hours, false alerts 1,684 to 1,358, AUROC 0.783. A small demonstration cohort, not a clinical study.</td></tr><tr><td>icuflow 0.1.0 is published on PyPI</td><td>pyhealth-rhealth-extension</td><td>published</td><td>Released 18 Nov 2026. No download count or external user is claimed.</td></tr></tbody></table></div>
+    <div class="note">
+      <h3>Read the last column with the result</h3>
+      <p>Each row is what a recorded run shows. The last column gives its source and
+      what it does not establish.</p>
     </div>
   </div>
 </section>
