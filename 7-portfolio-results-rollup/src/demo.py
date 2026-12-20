@@ -113,7 +113,7 @@ def main() -> int:
                   file=sys.stderr)
         for w in p.get("withheld") or []:
             print(f"        (withheld) {w['topic']}")
-    print("\npetition claims vs what the portfolio can show:")
+    print("\nstated claims vs. what this portfolio can show:")
     for c in r["claims_status"]:
         print(f"  [{c['status']}] {c['claim'][:72]}")
     try:

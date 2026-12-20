@@ -6,39 +6,59 @@
 
 ## Status
 
-This is working code with a runnable demo and 0 tests. It is **not** a
-finished result.
+Working code, **30 passing tests**, and one measured run on real filings.
 
-Real term sheets are confidential, so the five documents here are authored for this project. The same person wrote the documents and the extractors, which makes the 100% value accuracy CIRCULAR — it shows the rules handle the cases they were written against, not that they generalise. The exact-span figure is the more honest number.
+The reportable run reads the schedule of investments in five **10-K filings of
+business development companies from SEC EDGAR** (ARCC, FSK, MAIN, OBDC, PSEC) and
+looks for six terms in each.
 
-Last run: `2026-08-31T18:36:53+00:00`
+**The finding.** The extractor returned **18 values** and abstained on 12 fields.
+**17 of the 18** cited spans contain the value they are cited for (94.4%).
+
+**Limits.** This is a small sample. The span check shows that a value can be found
+at the place cited; it does not show that the value is the right one. For PSEC,
+for example, a commitment of `2025.0` looks like a year. Nobody has annotated
+these filings, so extraction accuracy is withheld (`accuracy_reported: false`).
+
+Five authored term sheets remain as a test fixture. The same person wrote those
+documents and the extractors, so accuracy on them is circular and is not a result.
+
+Last reportable run: `2026-09-07T00:06:16+00:00`
 
 ## Quick start
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q     # 0 tests
-python -m src.demo             # runs everything, rewrites results/ and website/
+python -m pytest tests/ -q     # 30 tests
+DATAKIT_UA="Your Name you@example.com" python -m data.fetch   # SEC EDGAR asks for a contact
+python -m src.demo --real      # the measured run -> results/latest-real.json
+python -m src.demo             # demo on synthetic or authored data -> results/latest.json
 ```
 
 ## Layout
 
 ```
-README.md
 data/
   |-- README.md
+  |-- __init__.py
+  |-- datakit.py
+  |-- edgar_api.py
+  |-- extractions-real/
   |-- extractions/
+  |-- fetch.py
+  |-- load.py
   |-- manifests/
   |-- sample/
 docs/
   |-- DATA.md
   |-- METHOD.md
+README.md
 requirements.txt
 results/
   |-- README.md
+  |-- latest-real.json
   |-- latest.json
 src/
-  |-- .gitkeep
   |-- __init__.py
   |-- demo.py
   |-- documents.py
@@ -47,7 +67,7 @@ src/
   |-- site.py
   |-- sitekit.py
 tests/
-  |-- .gitkeep
+  |-- test_data_layer.py
   |-- test_extraction.py
 website/
   |-- README.md
@@ -58,8 +78,9 @@ website/
 
 - `src/` &mdash; the implementation.
 - `tests/` &mdash; pytest suite. These guard behaviour, not just imports.
-- `results/latest.json` &mdash; the output of the last demo run. Every figure quoted
-  anywhere in this project traces back to this file.
+- `results/latest-real.json` &mdash; the measured run on real data. Every figure quoted
+  on this page traces back to this file.
+- `results/latest.json` &mdash; the demo run on synthetic or authored data, for tests.
 - `website/` &mdash; a self-contained static site, deployable to Vercel by copying the
   folder into its own repository. See `website/README.md`.
 
@@ -73,14 +94,15 @@ git init && git add -A && git commit -m "site"
 vercel deploy --prod
 ```
 
-The page is regenerated from `results.json` on every `python -m src.demo`, so the
+The page is regenerated from `results.json` by every `src.demo` run (the committed page
+uses the `--real` run), so the
 figures on the site and the figures the code produces cannot drift apart. Do not edit
 numbers on the page by hand.
 
 ## Honesty note
 
-Everything in this project runs on clearly-labelled synthetic or authored data.
-Swap in the real source and the same pipeline reports real numbers &mdash; that is
-what the structure is for. Until that happens, nothing here should be cited as a
-measured result, and the site's closing section states explicitly what the project
-does not establish.
+Every figure quoted on this page comes from `results/latest-real.json`, a dated run
+on real public data, and is explained in [`results/README.md`](results/README.md).
+`results/latest.json` holds the demo run on synthetic or authored data; it is for
+tests and is not a measured result. What the project does not establish is listed
+under **Limits** above.
