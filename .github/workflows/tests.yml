@@ -20,8 +20,6 @@ jobs:
           rc=0
           for d in */ ; do
             [ -d "${d}tests" ] || continue
-            # The RL engine needs TensorFlow/gymnasium; excluded from the light test badge.
-            case "$d" in 6-portfolio-optimization-engine/) echo "skip heavy $d"; continue;; esac
             echo "::group::${d}"
             # A project with tests must say what they need, even if the answer is
             # nothing: an undeclared dependency used to reach the runner as a
