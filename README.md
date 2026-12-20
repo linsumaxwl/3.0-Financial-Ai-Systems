@@ -1,6 +1,6 @@
 # 3.0 — Financial AI Systems
 
-[![tests](https://github.com/evelyyyyynnnnn/3.0-Financial-Ai-Systems/actions/workflows/tests.yml/badge.svg)](https://github.com/evelyyyyynnnnn/3.0-Financial-Ai-Systems/actions/workflows/tests.yml)
+[![tests](https://github.com/linsumaxwl/3.0-Financial-Ai-Systems/actions/workflows/tests.yml/badge.svg)](https://github.com/linsumaxwl/3.0-Financial-Ai-Systems/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24094767.svg)](https://doi.org/10.5281/zenodo.24094767)
 
 Financial-stability projects: measuring how stress moves between markets, tracing
@@ -24,13 +24,21 @@ auditing (`4.0`) and shared tooling (`5.0`).
 | [`1-contagion-observatory/`](1-contagion-observatory/) | Contagion Observatory | Fama-French 10 industry portfolios, daily value-weighted returns | 2026-09-07 | 41 |
 | [`2-filing-intelligence/`](2-filing-intelligence/) | Filing Intelligence | 10-K filings from SEC EDGAR | 2026-09-07 | 33 |
 | [`3-private-credit-data-provenance/`](3-private-credit-data-provenance/) | Private Credit Data Provenance | BDC 10-K filings from SEC EDGAR | 2026-09-07 | 30 |
-| [`4-tokenized-fixed-income-analytics/`](4-tokenized-fixed-income-analytics/) | Tokenized Fixed-Income Analytics | Ethereum mainnet transfer logs (Etherscan log index) | 2026-09-14 | 64 |
+| [`4-tokenized-fixed-income-analytics/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/4-tokenized-fixed-income-analytics/) ᵐ | Tokenized Fixed-Income Analytics | Ethereum mainnet transfer logs (Etherscan log index) | 2026-09-14 | 64 |
 | [`5-volatility-forecasting/`](5-volatility-forecasting/) | Volatility Forecasting | ^GSPC daily prices, 2010–2023 | 2026-09-09 | 5 |
-| [`6-portfolio-optimization-engine/`](6-portfolio-optimization-engine/) | Portfolio Optimization Engine | Daily OHLCV for GLD, IWM, QQQ, SPY, TLT | 2026-09-11 | 9 |
+| [`6-portfolio-optimization-engine/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/6-portfolio-optimization-engine/) ᵐ | Portfolio Optimization Engine | Daily OHLCV for GLD, IWM, QQQ, SPY, TLT | 2026-09-11 | 9 |
 | [`7-portfolio-results-rollup/`](7-portfolio-results-rollup/) | Portfolio Results Roll-up | Reads every project's own results file (synthetic by design) | 2026-09-19 | 22 |
 
-Earlier tools kept for reference, with no results file: [`8-asset-monitor-dashboard/`](8-asset-monitor-dashboard/),
-[`9-giant-portfolio-tracker/`](9-giant-portfolio-tracker/).
+Earlier tools kept for reference, with no results file:
+[`8-asset-monitor-dashboard/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/8-asset-monitor-dashboard/) ᵐ,
+[`9-giant-portfolio-tracker/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/9-giant-portfolio-tracker/) ᵐ.
+
+ᵐ These folders were moved to
+[linsumaxwl/holding-for-niw](https://github.com/linsumaxwl/holding-for-niw) on
+2026-12-20 and are no longer in this repository. Their contents are unchanged;
+the rows above record runs made while they were here. In that repository the
+first directory level is this repository's name, so each one sits under
+`3.0-Financial-Ai-Systems/`.
 
 ## Headline result
 
@@ -56,14 +64,16 @@ file, with the run date. No figure is quoted on this page unless it is.
 ├── 1-contagion-observatory/
 ├── 2-filing-intelligence/
 ├── 3-private-credit-data-provenance/
-├── 4-tokenized-fixed-income-analytics/
 ├── 5-volatility-forecasting/
-├── 6-portfolio-optimization-engine/
-├── 7-portfolio-results-rollup/
-├── 8-asset-monitor-dashboard/
-├── 9-giant-portfolio-tracker/
-└── historical-archive/     ── superseded and third-party work, labelled
+└── 7-portfolio-results-rollup/
 ```
+
+The gaps in the numbering are the five folders moved to
+[linsumaxwl/holding-for-niw](https://github.com/linsumaxwl/holding-for-niw) on
+2026-12-20: `4-tokenized-fixed-income-analytics/`,
+`6-portfolio-optimization-engine/`, `8-asset-monitor-dashboard/`,
+`9-giant-portfolio-tracker/` and `historical-archive/`. They are numbered as
+they always were, and the numbers are not reused.
 
 ## Data, and where it comes from
 
@@ -87,7 +97,7 @@ of a reported figure.
 ## Attribution
 
 Third-party code is separated at the directory level:
-[`historical-archive/reference-options-volatility-trading/`](historical-archive/reference-options-volatility-trading/)
+[`historical-archive/reference-options-volatility-trading/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/historical-archive/reference-options-volatility-trading/)
 — MIT-licensed, Copyright (c) 2021 MCF Long Short, from
 `mcf-long-short/ibkr-options-volatility-trading`. Its `ib_client/` directory is
 Interactive Brokers' official Python TWS API. Everything outside that directory is
@@ -96,5 +106,7 @@ original work.
 ## Licence
 
 [Apache License 2.0](LICENSE). Third-party data and vendored code kept under
-`*/data/` and `historical-archive/` carry their own terms and are labelled where
-they appear.
+`*/data/` carry their own terms and are labelled where they appear. The same
+holds for `historical-archive/`, which moved to
+[linsumaxwl/holding-for-niw](https://github.com/linsumaxwl/holding-for-niw) on
+2026-12-20 and carries its labelling with it.

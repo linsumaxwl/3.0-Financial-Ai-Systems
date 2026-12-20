@@ -113,7 +113,7 @@ Free, public, no key. Used by two projects:
 
 - [`2-filing-intelligence/`](2-filing-intelligence/) — 10-K / 10-Q risk-factor
   sections, for measuring disclosure change between filings
-- [`9-giant-portfolio-tracker/`](9-giant-portfolio-tracker/) — 13F institutional
+- [`9-giant-portfolio-tracker/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/9-giant-portfolio-tracker/) — 13F institutional
   holdings (filed 45 days after each quarter end)
 
 **The catch:** EDGAR rejects requests that do not identify themselves. Every
@@ -127,7 +127,13 @@ per-client and enforced.
 
 **Status:** In use · **Asset class:** US equities, institutional holdings
 
-[`9-giant-portfolio-tracker/`](9-giant-portfolio-tracker/) scrapes three public
+The tracker itself moved to
+[linsumaxwl/holding-for-niw](https://github.com/linsumaxwl/holding-for-niw) on
+2026-12-20, along with the scheduled workflow that runs it. This entry stays
+here because this file catalogues the data sources the work depends on, and
+nothing about the sources changed.
+
+[`9-giant-portfolio-tracker/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/9-giant-portfolio-tracker/) scrapes three public
 sites rather than parsing raw 13F XML: **valuesider.com** (holdings),
 **dataroma.com** (prices and quarter history), **whalewisdom.com** (filer list).
 

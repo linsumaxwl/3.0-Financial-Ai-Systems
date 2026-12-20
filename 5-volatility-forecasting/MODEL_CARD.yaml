@@ -2,7 +2,7 @@
 # FAIR4ML vocabulary version this card targets. The schema is WIP; pin it.
 _fair4mlVersion: "0.1.0"
 _fair4mlVocabulary: https://w3id.org/fair4ml/0.1.0
-identifier: https://github.com/evelyyyyynnnnn/3.0-Financial-Ai-Systems/tree/main/5-volatility-forecasting
+identifier: https://github.com/linsumaxwl/3.0-Financial-Ai-Systems/tree/main/5-volatility-forecasting
 name: LSTM Realised-Volatility Forecaster (S&P 500)
 version: 1.0.0
 keywords:
@@ -34,7 +34,7 @@ dateModified: 2026-09-09
 citation: >
   Du, Wenke (2026). Financial AI Systems (Version 1.0.0) [Computer software].
   Zenodo. https://doi.org/10.5281/zenodo.24094767
-codeRepository: https://github.com/evelyyyyynnnnn/3.0-Financial-Ai-Systems/tree/main/5-volatility-forecasting
+codeRepository: https://github.com/linsumaxwl/3.0-Financial-Ai-Systems/tree/main/5-volatility-forecasting
 referencePublication: # none
 developmentLibrary: TensorFlow
 usageInstructions: >
@@ -81,7 +81,7 @@ GPURequirements: # none
 hasCO2eEmissions: # not measured for this run
 distribution:
   - encodingFormat: application/json
-    contentUrl: https://github.com/evelyyyyynnnnn/3.0-Financial-Ai-Systems/blob/main/5-volatility-forecasting/results/latest-real.json
+    contentUrl: https://github.com/linsumaxwl/3.0-Financial-Ai-Systems/blob/main/5-volatility-forecasting/results/latest-real.json
     contentSize: null
     quantizationBits:
     quantizationMethod:
