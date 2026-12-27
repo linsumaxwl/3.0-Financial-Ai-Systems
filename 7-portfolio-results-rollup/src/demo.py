@@ -55,13 +55,14 @@ def run() -> dict:
                        "language model, macro-F1 was 0.256 against 0.281 for the "
                        "baseline, so the agent did not beat it overall. No reduction "
                        "in human workload is measured."},
-            {"claim": "19.36% fewer false hypotension alerts at matched 80% "
-                      "sensitivity, on 134 ICU stays",
+            {"claim": "17.7% fewer false hypotension alerts on average at matched 80% "
+                      "sensitivity, over 20 patient-level splits",
              "project": "icu-early-warning",
              "status": "measured",
-             "detail": "PhysioNet MIMIC-IV demo: 24,304 observations, 12,152 "
-                       "patient-hours, false alerts 1,684 to 1,358, AUROC 0.783. A "
-                       "small demonstration cohort, not a clinical study."},
+             "detail": "PhysioNet MIMIC-IV demo: 97 patients, 134 ICU stays. The range is "
+                       "-0.6% to 29.5%, with fewer alerts in 19 of 20 splits; mean AUROC "
+                       "0.761. A small demonstration cohort, not a clinical study. This "
+                       "replaces an earlier single-split figure, withdrawn on 27 Dec 2026."},
             {"claim": "icuflow 0.1.0 is published on PyPI",
              "project": "pyhealth-rhealth-extension",
              "status": "published",

@@ -27,7 +27,7 @@ auditing (`4.0`) and shared tooling (`5.0`).
 | [`4-tokenized-fixed-income-analytics/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/4-tokenized-fixed-income-analytics/) ᵐ | Tokenized Fixed-Income Analytics | Ethereum mainnet transfer logs (Etherscan log index) | 2026-09-14 | 64 |
 | [`5-volatility-forecasting/`](5-volatility-forecasting/) | Volatility Forecasting | ^GSPC daily prices, 2010–2023 | 2026-09-09 | 5 |
 | [`6-portfolio-optimization-engine/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/6-portfolio-optimization-engine/) ᵐ | Portfolio Optimization Engine | Daily OHLCV for GLD, IWM, QQQ, SPY, TLT | 2026-09-11 | 9 |
-| [`7-portfolio-results-rollup/`](7-portfolio-results-rollup/) | Portfolio Results Roll-up | Reads every project's own results file (synthetic by design) | 2026-09-19 | 22 |
+| [`7-portfolio-results-rollup/`](7-portfolio-results-rollup/) | Portfolio Results Roll-up | Reads every project's own results file (synthetic by design) | 2026-12-27 | 22 |
 
 Earlier tools kept for reference, with no results file:
 [`8-asset-monitor-dashboard/`](https://github.com/linsumaxwl/holding-for-niw/tree/main/3.0-Financial-Ai-Systems/8-asset-monitor-dashboard/) ᵐ,

@@ -19,6 +19,12 @@ def _get(d: dict, *path, default=None):
     return cur
 
 
+def _sweep(d: dict, *path):
+    """A 20-split average of the reported ICU early-warning model."""
+    return _get(d, "_sweep", "events", "hypotension", "summary",
+                "gradient boosting + isotonic", *path)
+
+
 # A project that cannot honestly compute a metric on real data says so in its
 # own results, under "<topic>_withheld_because" or "<topic>_suppressed_because".
 # To a reader, a withheld metric and an absent one look identical unless the
@@ -88,16 +94,14 @@ EXTRACTORS = {
          "percent of session value — not viable"),
     ],
     "icu-early-warning": lambda d: [
-        ("AUROC, hypotension",
-         _get(d, "events", "hypotension", "models", "gradient boosting + isotonic",
-              "auroc"), "4-hour horizon"),
-        ("Calibration ECE",
-         _get(d, "events", "hypotension", "models", "gradient boosting + isotonic",
-              "ece"), "after isotonic"),
-        ("False-alert reduction",
-         _get(d, "events", "hypotension", "false_alert_reduction",
-              "false_alert_reduction_pct"),
-         "percent, at matched 80% sensitivity"),
+        ("AUROC, hypotension", _sweep(d, "auroc", "mean"),
+         "4-hour horizon, mean over 20 patient-level splits"),
+        ("Calibration ECE", _sweep(d, "ece", "mean"),
+         "after isotonic, mean over 20 patient-level splits"),
+        ("False-alert reduction", _sweep(d, "false_alert_reduction_pct", "mean"),
+         "percent at matched 80% sensitivity, mean over 20 patient-level splits; "
+         f"range {_sweep(d, 'false_alert_reduction_pct', 'min')} to "
+         f"{_sweep(d, 'false_alert_reduction_pct', 'max')}"),
     ],
     "physiological-waveform-pipeline": lambda d: [
         ("Median beat-rate error vs the bedside monitor",
@@ -110,8 +114,12 @@ EXTRACTORS = {
          _get(d, "beat_detection_vs_monitor", "max_absolute_difference_bpm"), "bpm"),
     ],
     "pyhealth-rhealth-extension": lambda d: [
-        ("Leakage inflation", _get(d, "leakage", "inflation_pct"),
-         "percent AUROC, row split vs subject split"),
+        ("AUROC when split by row",
+         _get(d, "_sweep", "summary", "row_split_auroc", "mean"),
+         "the leaky split, mean over 20 random splits"),
+        ("AUROC when split by patient",
+         _get(d, "_sweep", "summary", "subject_split_auroc", "mean"),
+         "the correct split, mean over 20 random splits"),
         ("Package exports", _get(d, "package", "exports"), "public API"),
     ],
     "clinical-empathy-analysis": lambda d: [
@@ -200,13 +208,14 @@ EXTRACTORS = {
          "two attribution methods on the same decision"),
     ],
     "icu-triage-optimization": lambda d: [
-        ("Operating points on the Pareto front held by the model",
-         _get(d, "pooled", "front_share_model"),
-         "share, model vs the single-vital baseline"),
-        ("Knee-point sensitivity", _get(d, "knee", "sensitivity"),
-         f"at {_get(d, 'knee', 'false_alerts_per_100')} false alerts per 100 stays"),
+        ("False-alert reduction at 80% sensitivity",
+         _get(d, "_sweep", "summary", "false_alert_reduction_pct", "0.80", "mean"),
+         "percent vs the single-vital baseline, mean over 20 patient-level splits"),
+        ("Baseline operating points dominated",
+         _get(d, "_sweep", "summary", "baseline_points_dominated", "mean"),
+         "of 60, mean over 20 patient-level splits"),
         ("Observations", _get(d, "n_observations"),
-         "a demonstration on the MIMIC-IV demo, not a study"),
+         "in one test split; a demonstration on the MIMIC-IV demo, not a study"),
     ],
     "decision-benchmark-suite": lambda d: [
         ("Irreducible regret against the clairvoyant oracle",

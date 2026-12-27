@@ -4,7 +4,7 @@
 > below is read from the file that project's own demo wrote, and this
 > page is rewritten from the same run that writes `latest.json`.
 
-**Run date:** `2026-12-05T03:18:26+00:00`
+**Run date:** `2026-12-27T17:09:50+00:00`
 
 ## Portfolio at a glance
 
@@ -16,7 +16,7 @@
 | Running on **real** data | 20 |
 | Running on synthetic or authored data | 2 |
 | With a published website | 22 |
-| Test functions across the portfolio | 713 |
+| Test functions across the portfolio | 719 |
 
 Repositories walked: `1.0-Secure-Ai-Agent-Infrastructure`, `2.0-Healthcare-Ai-Systems`, `3.0-Financial-Ai-Systems`, `4.0-Decision-Intelligence-Framework`, `5.0-Ai-Engineering-Toolkit`.
 
@@ -28,20 +28,20 @@ Repositories walked: `1.0-Secure-Ai-Agent-Infrastructure`, `2.0-Healthcare-Ai-Sy
 | `1.0-Secure-Ai-Agent-Infrastructure` | `2-chaintrust-bench` | 2026-12-01 | real | 42 | yes |
 | `1.0-Secure-Ai-Agent-Infrastructure` | `3-llm-audit-agent` | 2026-09-09 | real | 31 | yes |
 | `2.0-Healthcare-Ai-Systems` | `1-clinical-empathy-analysis` | 2026-09-06 | real | 32 | yes |
-| `2.0-Healthcare-Ai-Systems` | `2-icu-early-warning` | 2026-09-06 | real | 32 | yes |
+| `2.0-Healthcare-Ai-Systems` | `2-icu-early-warning` | 2026-12-27 | real | 36 | yes |
 | `2.0-Healthcare-Ai-Systems` | `3-physiological-waveform-pipeline` | 2026-09-06 | real | 33 | yes |
-| `2.0-Healthcare-Ai-Systems` | `4-pyhealth-rhealth-extension` | 2026-09-06 | real | 29 | yes |
+| `2.0-Healthcare-Ai-Systems` | `4-pyhealth-rhealth-extension` | 2026-12-27 | real | 30 | yes |
 | `3.0-Financial-Ai-Systems` | `1-contagion-observatory` | 2026-09-07 | real | 41 | yes |
 | `3.0-Financial-Ai-Systems` | `2-filing-intelligence` | 2026-09-07 | real | 33 | yes |
 | `3.0-Financial-Ai-Systems` | `3-private-credit-data-provenance` | 2026-09-07 | real | 30 | yes |
 | `3.0-Financial-Ai-Systems` | `4-tokenized-fixed-income-analytics` | 2026-09-14 | real | 64 | yes |
 | `3.0-Financial-Ai-Systems` | `5-volatility-forecasting` | 2026-09-09 | real | 5 | yes |
 | `3.0-Financial-Ai-Systems` | `6-portfolio-optimization-engine` | 2026-09-11 | real | 9 | yes |
-| `3.0-Financial-Ai-Systems` | `7-portfolio-results-rollup` | 2026-09-19 | synthetic / authored | 22 | yes |
+| `3.0-Financial-Ai-Systems` | `7-portfolio-results-rollup` | 2026-12-27 | synthetic / authored | 22 | yes |
 | `4.0-Decision-Intelligence-Framework` | `1-decision-audit-framework` | 2026-09-06 | real | 33 | yes |
 | `4.0-Decision-Intelligence-Framework` | `2-optimization-under-uncertainty` | 2026-09-07 | real | 33 | yes |
-| `4.0-Decision-Intelligence-Framework` | `3-icu-triage-optimization` | 2026-09-06 | real | 26 | yes |
-| `4.0-Decision-Intelligence-Framework` | `4-decision-benchmark-suite` | 2026-09-09 | synthetic / authored | 24 | yes |
+| `4.0-Decision-Intelligence-Framework` | `3-icu-triage-optimization` | 2026-12-27 | real | 27 | yes |
+| `4.0-Decision-Intelligence-Framework` | `4-decision-benchmark-suite` | 2026-12-27 | synthetic / authored | 24 | yes |
 | `5.0-Ai-Engineering-Toolkit` | `1-data-provenance-library` | 2026-09-06 | real | 33 | yes |
 | `5.0-Ai-Engineering-Toolkit` | `2-llm-eval-calibration-harness` | 2026-09-12 | real | 49 | yes |
 | `5.0-Ai-Engineering-Toolkit` | `3-quant-productivity-toolkit` | 2026-09-07 | real | 42 | yes |
@@ -95,13 +95,14 @@ not measured, however often it may appear elsewhere.
 | `1-clinical-empathy-analysis` | Real consultations scored | 1,076 | MTS-Dialog doctor-patient transcripts |
 | `1-clinical-empathy-analysis` | Transcripts on which no cue fired | 0.6794 | share -- the lexicon is silent on most real consultations |
 | `1-clinical-empathy-analysis` | Distinct cues that fired at all | 25 | the rest of the lexicon never matched |
-| `2-icu-early-warning` | AUROC, hypotension | 0.783 | 4-hour horizon |
-| `2-icu-early-warning` | Calibration ECE | 0.06092 | after isotonic |
-| `2-icu-early-warning` | False-alert reduction | 19.36 | percent, at matched 80% sensitivity |
+| `2-icu-early-warning` | AUROC, hypotension | 0.7611 | 4-hour horizon, mean over 20 patient-level splits |
+| `2-icu-early-warning` | Calibration ECE | 0.0466 | after isotonic, mean over 20 patient-level splits |
+| `2-icu-early-warning` | False-alert reduction | 17.68 | percent at matched 80% sensitivity, mean over 20 patient-level splits; range -0.64 to 29.46 |
 | `3-physiological-waveform-pipeline` | Median beat-rate error vs the bedside monitor | 0.084 | bpm, against an independent device's own algorithm |
 | `3-physiological-waveform-pipeline` | Records agreeing within 5 bpm | 9 | of 10 BIDMC records |
 | `3-physiological-waveform-pipeline` | Worst-record error | 6.372 | bpm |
-| `4-pyhealth-rhealth-extension` | Leakage inflation | 81.57 | percent AUROC, row split vs subject split |
+| `4-pyhealth-rhealth-extension` | AUROC when split by row | 0.9113 | the leaky split, mean over 20 random splits |
+| `4-pyhealth-rhealth-extension` | AUROC when split by patient | 0.5214 | the correct split, mean over 20 random splits |
 | `4-pyhealth-rhealth-extension` | Package exports | 14 | public API |
 | `1-contagion-observatory` | Trading days of real returns | 756 | 2023-07-27 to 2026-07-31 |
 | `1-contagion-observatory` | Tail lift, unlinked pairs, raw | 3.167 | how much co-crashing the raw series appear to show |
@@ -119,9 +120,9 @@ not measured, however often it may appear elsewhere.
 | `2-optimization-under-uncertainty` | Out-of-sample optimism, deterministic | 0.02103 | CVaR the plan promised minus the CVaR it delivered |
 | `2-optimization-under-uncertainty` | Out-of-sample optimism, robust (box) | 0.002463 | the point of robust optimisation, measured |
 | `2-optimization-under-uncertainty` | Assets | 10 | real Fama-French industries |
-| `3-icu-triage-optimization` | Operating points on the Pareto front held by the model | 0.8769 | share, model vs the single-vital baseline |
-| `3-icu-triage-optimization` | Knee-point sensitivity | 0.7929 | at 24.609 false alerts per 100 stays |
-| `3-icu-triage-optimization` | Observations | 5,303 | a demonstration on the MIMIC-IV demo, not a study |
+| `3-icu-triage-optimization` | False-alert reduction at 80% sensitivity | 16.83 | percent vs the single-vital baseline, mean over 20 patient-level splits |
+| `3-icu-triage-optimization` | Baseline operating points dominated | 51.4 | of 60, mean over 20 patient-level splits |
+| `3-icu-triage-optimization` | Observations | 6,069 | in one test split; a demonstration on the MIMIC-IV demo, not a study |
 | `4-decision-benchmark-suite` | Irreducible regret against the clairvoyant oracle | 44.81 | the floor no policy can beat -- reported so the table is readable |
 | `4-decision-benchmark-suite` | Calibration error, empirical-fractile newsvendor | 0.6195 | a policy can be near-optimal and badly calibrated at once |
 | `1-data-provenance-library` | Filers traced to the character span they were filed in | 2 | SEC EDGAR XBRL, as filed |
@@ -185,7 +186,7 @@ what that run does not establish.
 | Ten industry portfolios over 756 trading days, 90 candidate pairs | `contagion-observatory` | **measured** |
 | 121 real contracts with labelled vulnerabilities | `chaintrust-bench` | **measured** |
 | Items to review fell from 105 to 59, but missed findings rose from 84 to 90 | `llm-audit-agent` | **measured** |
-| 19.36% fewer false hypotension alerts at matched 80% sensitivity, on 134 ICU stays | `icu-early-warning` | **measured** |
+| 17.7% fewer false hypotension alerts on average at matched 80% sensitivity, over 20 patient-level splits | `icu-early-warning` | **measured** |
 | icuflow 0.1.0 is published on PyPI | `pyhealth-rhealth-extension` | **published** |
 
 **Ten real 10-K filings from five companies compared, two consecutive years each** — `filing-intelligence`  
@@ -200,8 +201,8 @@ SmartBugs-curated contracts, scored per vulnerability class, with 20 audited Ope
 **Items to review fell from 105 to 59, but missed findings rose from 84 to 90** — `llm-audit-agent`  
 On the 121 contracts, with a rule-based stub in place of a language model, macro-F1 was 0.256 against 0.281 for the baseline, so the agent did not beat it overall. No reduction in human workload is measured.
 
-**19.36% fewer false hypotension alerts at matched 80% sensitivity, on 134 ICU stays** — `icu-early-warning`  
-PhysioNet MIMIC-IV demo: 24,304 observations, 12,152 patient-hours, false alerts 1,684 to 1,358, AUROC 0.783. A small demonstration cohort, not a clinical study.
+**17.7% fewer false hypotension alerts on average at matched 80% sensitivity, over 20 patient-level splits** — `icu-early-warning`  
+PhysioNet MIMIC-IV demo: 97 patients, 134 ICU stays. The range is -0.6% to 29.5%, with fewer alerts in 19 of 20 splits; mean AUROC 0.761. A small demonstration cohort, not a clinical study. This replaces an earlier single-split figure, withdrawn on 27 Dec 2026.
 
 **icuflow 0.1.0 is published on PyPI** — `pyhealth-rhealth-extension`  
 Released 18 Nov 2026. No download count or external user is claimed.

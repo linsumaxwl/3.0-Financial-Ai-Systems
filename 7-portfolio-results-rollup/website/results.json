@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T03:18:26+00:00",
+  "generated_at": "2026-12-27T17:09:50+00:00",
   "is_synthetic": true,
   "data_source": "each project's own results/latest.json",
   "summary": {
@@ -20,7 +20,7 @@
     "n_synthetic_data": 2,
     "n_real_data": 20,
     "n_with_site": 22,
-    "total_tests": 713
+    "total_tests": 719
   },
   "projects": [
     {
@@ -138,26 +138,26 @@
       "repo": "2.0-Healthcare-Ai-Systems",
       "project": "2-icu-early-warning",
       "has_results": true,
-      "generated_at": "2026-09-06T23:55:09+00:00",
+      "generated_at": "2026-12-27T16:45:19+00:00",
       "is_synthetic": false,
       "data_source": "PhysioNet MIMIC-IV clinical database demo (open access); per-file hashes, sizes and retrieval times are in the provenance block below",
-      "n_tests": 32,
+      "n_tests": 36,
       "has_site": true,
       "headline": [
         {
           "metric": "AUROC, hypotension",
-          "value": 0.783,
-          "note": "4-hour horizon"
+          "value": 0.7611,
+          "note": "4-hour horizon, mean over 20 patient-level splits"
         },
         {
           "metric": "Calibration ECE",
-          "value": 0.06092,
-          "note": "after isotonic"
+          "value": 0.0466,
+          "note": "after isotonic, mean over 20 patient-level splits"
         },
         {
           "metric": "False-alert reduction",
-          "value": 19.36,
-          "note": "percent, at matched 80% sensitivity"
+          "value": 17.6785,
+          "note": "percent at matched 80% sensitivity, mean over 20 patient-level splits; range -0.64 to 29.46"
         }
       ],
       "headline_error": null,
@@ -205,16 +205,21 @@
       "repo": "2.0-Healthcare-Ai-Systems",
       "project": "4-pyhealth-rhealth-extension",
       "has_results": true,
-      "generated_at": "2026-09-06T23:57:16+00:00",
+      "generated_at": "2026-12-27T16:45:14+00:00",
       "is_synthetic": false,
       "data_source": "PhysioNet MIMIC-IV clinical database demo (open access); file-level hashes are recorded by project 2, which builds this cohort",
-      "n_tests": 29,
+      "n_tests": 30,
       "has_site": true,
       "headline": [
         {
-          "metric": "Leakage inflation",
-          "value": 81.57,
-          "note": "percent AUROC, row split vs subject split"
+          "metric": "AUROC when split by row",
+          "value": 0.9113,
+          "note": "the leaky split, mean over 20 random splits"
+        },
+        {
+          "metric": "AUROC when split by patient",
+          "value": 0.5214,
+          "note": "the correct split, mean over 20 random splits"
         },
         {
           "metric": "Package exports",
@@ -386,7 +391,7 @@
       "repo": "3.0-Financial-Ai-Systems",
       "project": "7-portfolio-results-rollup",
       "has_results": true,
-      "generated_at": "2026-09-19T01:13:36+00:00",
+      "generated_at": "2026-12-27T17:09:11+00:00",
       "is_synthetic": true,
       "data_source": "each project's own results/latest.json",
       "n_tests": 22,
@@ -462,26 +467,26 @@
       "repo": "4.0-Decision-Intelligence-Framework",
       "project": "3-icu-triage-optimization",
       "has_results": true,
-      "generated_at": "2026-09-06T23:58:50+00:00",
+      "generated_at": "2026-12-27T16:56:25+00:00",
       "is_synthetic": false,
       "data_source": "PhysioNet MIMIC-IV clinical database demo (open access); see data/MANIFEST.json for file hashes and retrieval times",
-      "n_tests": 26,
+      "n_tests": 27,
       "has_site": true,
       "headline": [
         {
-          "metric": "Operating points on the Pareto front held by the model",
-          "value": 0.8769,
-          "note": "share, model vs the single-vital baseline"
+          "metric": "False-alert reduction at 80% sensitivity",
+          "value": 16.826,
+          "note": "percent vs the single-vital baseline, mean over 20 patient-level splits"
         },
         {
-          "metric": "Knee-point sensitivity",
-          "value": 0.7929,
-          "note": "at 24.609 false alerts per 100 stays"
+          "metric": "Baseline operating points dominated",
+          "value": 51.4,
+          "note": "of 60, mean over 20 patient-level splits"
         },
         {
           "metric": "Observations",
-          "value": 5303,
-          "note": "a demonstration on the MIMIC-IV demo, not a study"
+          "value": 6069,
+          "note": "in one test split; a demonstration on the MIMIC-IV demo, not a study"
         }
       ],
       "headline_error": null,
@@ -491,7 +496,7 @@
       "repo": "4.0-Decision-Intelligence-Framework",
       "project": "4-decision-benchmark-suite",
       "has_results": true,
-      "generated_at": "2026-09-09T18:36:24+00:00",
+      "generated_at": "2026-12-27T16:55:20+00:00",
       "is_synthetic": true,
       "data_source": "closed-form benchmark tasks with exact oracles (src/tasks.py)",
       "n_tests": 24,
@@ -659,10 +664,10 @@
       "detail": "On the 121 contracts, with a rule-based stub in place of a language model, macro-F1 was 0.256 against 0.281 for the baseline, so the agent did not beat it overall. No reduction in human workload is measured."
     },
     {
-      "claim": "19.36% fewer false hypotension alerts at matched 80% sensitivity, on 134 ICU stays",
+      "claim": "17.7% fewer false hypotension alerts on average at matched 80% sensitivity, over 20 patient-level splits",
       "project": "icu-early-warning",
       "status": "measured",
-      "detail": "PhysioNet MIMIC-IV demo: 24,304 observations, 12,152 patient-hours, false alerts 1,684 to 1,358, AUROC 0.783. A small demonstration cohort, not a clinical study."
+      "detail": "PhysioNet MIMIC-IV demo: 97 patients, 134 ICU stays. The range is -0.6% to 29.5%, with fewer alerts in 19 of 20 splits; mean AUROC 0.761. A small demonstration cohort, not a clinical study. This replaces an earlier single-split figure, withdrawn on 27 Dec 2026."
     },
     {
       "claim": "icuflow 0.1.0 is published on PyPI",

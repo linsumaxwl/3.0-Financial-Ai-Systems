@@ -155,6 +155,10 @@ def discover(root: pathlib.Path | None = None) -> list:
                     pr.has_results = False
                 else:
                     pr.payload = data
+                    sweep = project / "results" / "seed-sweep.json"
+                    if sweep.exists():
+                        # Averages over many splits, which outrank one split.
+                        data["_sweep"] = json.loads(sweep.read_text(encoding="utf8"))
                     pr.generated_at = data.get("generated_at", "")
                     pr.is_synthetic = data.get("is_synthetic")
                     pr.data_source = _source_of(data)

@@ -16,7 +16,13 @@ is listed as such rather than quietly omitted.
 As of the last run it covers **22 projects**, of which **20 report a run on real
 data** and 2 are labelled synthetic or authored. The roll-up's own
 `is_synthetic` stays `true`: it has no data source beyond the other projects'
-result files.
+result files. Three of the 22 (`4-tokenized-fixed-income-analytics`,
+`6-portfolio-optimization-engine` and `4-risk-portfolio-saas`) were moved out of these
+repositories on 20 December 2026; the roll-up still reads their recorded runs.
+
+**Correction, 27 December 2026.** The ICU early-warning, icuflow and ICU triage figures
+are now averages over 20 patient-level splits. The earlier single-split figures are
+withdrawn; see `2.0-Healthcare-Ai-Systems` release v1.1.0.
 
 It also carries the part that matters most for an outside reader —
 `results/README.md` lists selected results next to what each run does not
